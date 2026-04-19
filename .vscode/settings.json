@@ -1,0 +1,10 @@
+{
+  "cucumber.glue": [
+    "src/test/steps/**/*.ts"
+  ],
+  "cucumber.features": [
+    "src/test/features/**/*.feature"
+  ],
+  "cucumber.parallelRun": false,
+  "cucumber.rerunFailedScenarios": true
+}

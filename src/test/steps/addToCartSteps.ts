@@ -9,6 +9,7 @@ Given('user search for a {string}', async function (book) {
     await fixture.page.waitForTimeout(2000);
     await fixture.page.locator("mat-option[role='option'] span").click();
 });
+
 When('user add the book to the cart', async function () {
     await fixture.page.locator("//button[@color='primary']").click();
     const toast = fixture.page.locator("simple-snack-bar");

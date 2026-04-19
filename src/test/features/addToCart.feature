@@ -9,8 +9,8 @@ Feature: Add products to cart
     And User enter the username as "<username>"
     And User enter the password as "<password>"
     And User click on the login button
-    When user search for a "<book>"
-    And user add the book to the cart
+    Given user search for a "<book>"
+    When user add the book to the cart
     Then the cart badge should get updated
 
     Examples:
@@ -20,6 +20,6 @@ Feature: Add products to cart
 
   @fail
   Scenario: UnAuthenticated User - Add to cart
-    When user search for a "All of Us with Wings"
-    And user add the book to the cart
+    Given user search for a "All of Us with Wings"
+    When user add the book to the cart
     Then the cart badge should get updated

@@ -4,6 +4,7 @@
   "description": "Playwright Cucumber TS framework - The easiest way to learn",
   "main": "index.js",
   "scripts": {
+    "setup-vscode": "node -e \"const fs=require('fs'); fs.mkdirSync('.vscode', {recursive: true}); fs.writeFileSync('.vscode/settings.json', JSON.stringify({\\\"cucumber.glue\\\": [\\\"src/test/steps/**/*.ts\\\"], \\\"cucumber.features\\\": [\\\"src/test/features/**/*.feature\\\"], \\\"cucumber.parallelRun\\\": false, \\\"cucumber.rerunFailedScenarios\\\": true}, null, 2)); console.log('.vscode/settings.json created');\"",
     "debug": "cross-env ENV=prod PWDEBUG=1 DEBUG=pw:api cucumber-js --config=config/cucumber.js",
     "pretest": "npx ts-node src/helper/report/init.ts",
     "test": "cross-env ENV=prod FORCE_COLOR=0 cucumber-js --config=config/cucumber.js",

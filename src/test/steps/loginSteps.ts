@@ -39,7 +39,7 @@ Then('Login should be success', async function () {
     fixture.logger.info("Username: " + userName);
 })
 
-When('Login should fail', async function () {
+Then('Login should fail', async function () {
     const failureMesssage = fixture.page.locator("mat-error[role='alert']");
     await expect(failureMesssage).toBeVisible();
 });

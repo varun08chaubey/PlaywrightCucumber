@@ -11,7 +11,7 @@ Feature: User Authentication tests
     Then Login should be success
 
   Scenario: Login should not be success
-    Given User enter the username as "koushik"
-    Given User enter the password as "Passkoushik"
+    And User enter the username as "koushik"
+    And User enter the password as "Passkoushik"
     When User click on the login button
-    But Login should fail
+    Then Login should fail

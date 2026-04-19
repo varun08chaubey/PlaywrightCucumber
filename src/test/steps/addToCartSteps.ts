@@ -1,7 +1,4 @@
-import { Given, When, Then, setDefaultTimeout } from "@cucumber/cucumber";
-
-setDefaultTimeout(60 * 1000 * 2)
-
+import { Given, When, Then } from "@cucumber/cucumber";
 import { expect } from "@playwright/test";
 import { fixture } from "../../hooks/pageFixture";
 

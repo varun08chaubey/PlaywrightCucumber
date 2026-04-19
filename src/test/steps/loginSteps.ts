@@ -1,17 +1,18 @@
-import { Given, When, Then, setDefaultTimeout } from "@cucumber/cucumber";
+import { Given, When, Then } from "@cucumber/cucumber";
 
 import { expect } from "@playwright/test";
 import { fixture } from "../../hooks/pageFixture";
 
-setDefaultTimeout(60 * 1000 * 2)
-
 Given('User navigates to the application', async function () {
-    await fixture.page.goto(process.env.BASEURL);
+    await fixture.page.goto(process.env.BASEURL || 'https://bookcart.azurewebsites.net/', { waitUntil: 'networkidle' });
+    await fixture.page.waitForLoadState('networkidle');
     fixture.logger.info("Navigated to the application")
 })
 
 Given('User click on the login link', async function () {
-    await fixture.page.locator("//span[text()='Login']").click();
+    const loginButton = fixture.page.locator("//span[text()='Login']");
+    await loginButton.waitFor({ state: 'visible', timeout: 120 * 1000 });
+    await loginButton.click({ timeout: 120 * 1000 });
 });
 
 Given('User enter the username as {string}', async function (username) {
